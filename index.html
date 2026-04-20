@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TP JavaScript</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+    }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 20px; background: var(--bg); color: #1e293b; }
+    h1 { text-align: center; margin-bottom: 30px; }
+    .exercise { background: var(--card); border: 1px solid var(--border); padding: 20px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    .exercise h2 { margin-top: 0; color: var(--primary); font-size: 1.2rem; }
+    button { margin: 5px; padding: 8px 14px; border: 1px solid var(--border); background: #f1f5f9; cursor: pointer; border-radius: 6px; transition: 0.2s; }
+    button:hover { background: #e2e8f0; }
+    input, select { padding: 8px; margin: 5px 0; border: 1px solid var(--border); border-radius: 6px; }
+    .highlight { background-color: #fef08a; font-weight: bold; padding: 2px 6px; border-radius: 4px; }
+    .color-box { width: 35px; height: 35px; display: inline-block; cursor: pointer; border: 2px solid #cbd5e1; border-radius: 6px; margin-right: 5px; }
+    .tab-btn { background: transparent; border-bottom: 2px solid transparent; border-radius: 0; }
+    .tab-btn.active { border-bottom-color: var(--primary); font-weight: bold; }
+    .tab-content { display: none; padding: 15px; border: 1px solid var(--border); border-radius: 6px; background: #f8fafc; margin-top: 10px; }
+    .tab-content.active { display: block; }
+    #ex9-display { font-size: 2.5rem; font-weight: bold; margin: 10px 0; display: inline-block; }
+    .neg { color: #dc2626; }
+    .pos { color: #16a34a; }
+    .zero { color: #0f172a; }
+    ul { padding-left: 20px; }
+    .ex8-del { background: #fee2e2; border-color: #fca5a5; color: #dc2626; font-size: 0.8rem; padding: 4px 8px; }
+  </style>
+</head>
+<body>
+  <h1>Exercices JavaScript</h1>
+
+  <!-- Exercice 1 -->
+  <section class="exercise" id="ex1">
+    <h2>Exercice 1 : Changer le texte d'un élément</h2>
+    <p id="ex1-text">Texte original</p>
+    <button id="ex1-btn">Changer le texte</button>
+  </section>
+
+  <!-- Exercice 2 -->
+  <section class="exercise" id="ex2">
+    <h2>Exercice 2 : Changer la couleur d'un élément</h2>
+    <h2 id="ex2-title">Je suis un titre</h2>
+    <button class="ex2-btn" data-color="red">Rouge</button>
+    <button class="ex2-btn" data-color="green">Vert</button>
+    <button class="ex2-btn" data-color="blue">Bleu</button>
+  </section>
+
+  <!-- Exercice 3 -->
+  <section class="exercise" id="ex3">
+    <h2>Exercice 3 : Ajouter du HTML</h2>
+    <div id="ex3-container" style="min-height: 40px; border: 1px dashed #ccc; padding: 10px; margin-bottom: 10px;"></div>
+    <button id="ex3-add">Ajouter du contenu</button>
+    <button id="ex3-clear">Effacer</button>
+  </section>
+
+  <!-- Exercice 4 -->
+  <section class="exercise" id="ex4">
+    <h2>Exercice 4 : Ajouter et enlever des classes</h2>
+    <p id="ex4-p">Je suis un paragraphe normal</p>
+    <button id="ex4-add">Ajouter style</button>
+    <button id="ex4-remove">Enlever style</button>
+    <button id="ex4-toggle">Basculer style</button>
+  </section>
+
+  <!-- Exercice 5 -->
+  <section class="exercise" id="ex5">
+    <h2>Exercice 5 : Modifier plusieurs éléments</h2>
+    <ul id="ex5-list">
+      <li class="ex5-item">Item 1</li>
+      <li class="ex5-item">Item 2</li>
+      <li class="ex5-item">Item 3</li>
+      <li class="ex5-item">Item 4</li>
+    </ul>
+    <button id="ex5-color">Colorier tous</button>
+    <button id="ex5-number">Numéroter</button>
+  </section>
+
+  <!-- Exercice 6 -->
+  <section class="exercise" id="ex6">
+    <h2>Exercice 6 : Créer un sélecteur de couleur</h2>
+    <div id="ex6-colors">
+      <div class="color-box" style="background: #ef4444;" data-bg="#ef4444"></div>
+      <div class="color-box" style="background: #22c55e;" data-bg="#22c55e"></div>
+      <div class="color-box" style="background: #3b82f6;" data-bg="#3b82f6"></div>
+    </div>
+    <button id="ex6-reset">Réinitialiser</button>
+  </section>
+
+  <!-- Exercice 7 -->
+  <section class="exercise" id="ex7">
+    <h2>Exercice 7 : Formulaire dynamique</h2>
+    <input type="text" id="ex7-name" placeholder="Entrez votre nom">
+    <select id="ex7-color">
+      <option value="">Choisir une couleur</option>
+      <option value="#dc2626">Rouge</option>
+      <option value="#16a34a">Vert</option>
+      <option value="#2563eb">Bleu</option>
+    </select>
+    <div id="ex7-display" style="margin-top: 10px; padding: 10px; border: 1px solid #ccc; border-radius: 6px;">Votre nom apparaîtra ici</div>
+  </section>
+
+  <!-- Exercice 8 -->
+  <section class="exercise" id="ex8">
+    <h2>Exercice 8 : Liste TODO</h2>
+    <input type="text" id="ex8-input" placeholder="Nouvelle tâche...">
+    <button id="ex8-add">Ajouter</button>
+    <button id="ex8-clear">Tout effacer</button>
+    <ul id="ex8-list"></ul>
+  </section>
+
+  <!-- Exercice 9 -->
+  <section class="exercise" id="ex9">
+    <h2>Exercice 9 : Compteur avec conditions</h2>
+    <div id="ex9-display">0</div>
+    <br>
+    <button id="ex9-plus">+1</button>
+    <button id="ex9-minus">-1</button>
+    <button id="ex9-reset">Reset</button>
+    <p style="font-size: 0.9rem; color: #64748b;">Rouge si négatif, vert si positif, noir si zéro</p>
+  </section>
+
+  <!-- Exercice 10 -->
+  <section class="exercise" id="ex10">
+    <h2>Exercice 10 : Afficher/Masquer des éléments</h2>
+    <div id="ex10-tabs">
+      <button class="tab-btn active" data-tab="1">Onglet 1</button>
+      <button class="tab-btn" data-tab="2">Onglet 2</button>
+      <button class="tab-btn" data-tab="3">Onglet 3</button>
+    </div>
+    <div class="tab-content active" data-tab="1"><strong>Contenu de l'onglet 1</strong><br>Lorem ipsum dolor sit amet.</div>
+    <div class="tab-content" data-tab="2"><strong>Contenu de l'onglet 2</strong><br>Consectetur adipiscing elit.</div>
+    <div class="tab-content" data-tab="3"><strong>Contenu de l'onglet 3</strong><br>Sed do eiusmod tempor.</div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      // === EXERCICE 1 ===
+      document.getElementById('ex1-btn').addEventListener('click', () => {
+        document.querySelector('#ex1-text').innerText = 'Texte modifié avec succès !';
+      });
+
+      // === EXERCICE 2 ===
+      document.querySelectorAll('.ex2-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelector('#ex2-title').style.color = btn.dataset.color;
+        });
+      });
+
+      // === EXERCICE 3 ===
+      document.getElementById('ex3-add').addEventListener('click', () => {
+        document.querySelector('#ex3-container').innerHTML += '<p>Nouveau paragraphe ajouté dynamiquement.</p>';
+      });
+      document.getElementById('ex3-clear').addEventListener('click', () => {
+        document.querySelector('#ex3-container').innerHTML = '';
+      });
+
+      // === EXERCICE 4 ===
+      const ex4P = document.querySelector('#ex4-p');
+      document.getElementById('ex4-add').addEventListener('click', () => ex4P.classList.add('highlight'));
+      document.getElementById('ex4-remove').addEventListener('click', () => ex4P.classList.remove('highlight'));
+      document.getElementById('ex4-toggle').addEventListener('click', () => ex4P.classList.toggle('highlight'));
+
+      // === EXERCICE 5 ===
+      document.getElementById('ex5-color').addEventListener('click', () => {
+        document.querySelectorAll('.ex5-item').forEach(item => item.style.color = '#2563eb');
+      });
+      document.getElementById('ex5-number').addEventListener('click', () => {
+        const items = document.querySelectorAll('.ex5-item');
+        for (let i = 0; i < items.length; i++) {
+          items[i].innerText = `${i + 1}. ${items[i].innerText}`;
+        }
+      });
+
+      // === EXERCICE 6 ===
+      document.querySelectorAll('.color-box').forEach(box => {
+        box.addEventListener('click', () => {
+          document.body.style.backgroundColor = box.dataset.bg;
+          document.body.style.color = '#ffffff';
+        });
+      });
+      document.getElementById('ex6-reset').addEventListener('click', () => {
+        document.body.style.backgroundColor = '';
+        document.body.style.color = '';
+      });
+
+      // === EXERCICE 7 ===
+      const ex7Name = document.getElementById('ex7-name');
+      const ex7Color = document.getElementById('ex7-color');
+      const ex7Display = document.getElementById('ex7-display');
+      
+      function updateEx7() {
+        ex7Display.style.color = ex7Color.value || '#1e293b';
+        ex7Display.innerText = ex7Name.value.trim() || 'Votre nom apparaîtra ici';
+      }
+      ex7Name.addEventListener('input', updateEx7);
+      ex7Color.addEventListener('change', updateEx7);
+
+      // === EXERCICE 8 ===
+      document.getElementById('ex8-add').addEventListener('click', () => {
+        const input = document.getElementById('ex8-input');
+        const val = input.value.trim();
+        if (val) {
+          const li = document.createElement('li');
+          li.innerHTML = `${val} <button class="ex8-del">Supprimer</button>`;
+          document.getElementById('ex8-list').appendChild(li);
+          input.value = '';
+          input.focus();
+        }
+      });
+      document.getElementById('ex8-clear').addEventListener('click', () => {
+        document.getElementById('ex8-list').innerHTML = '';
+      });
+      // Délégation d'événement pour les boutons supprimer
+      document.getElementById('ex8-list').addEventListener('click', (e) => {
+        if (e.target.classList.contains('ex8-del')) {
+          e.target.parentElement.remove();
+        }
+      });
+
+      // === EXERCICE 9 ===
+      let count = 0;
+      const ex9Display = document.getElementById('ex9-display');
+      
+      function updateEx9() {
+        ex9Display.innerText = count;
+        ex9Display.classList.remove('neg', 'pos', 'zero');
+        if (count < 0) ex9Display.classList.add('neg');
+        else if (count > 0) ex9Display.classList.add('pos');
+        else ex9Display.classList.add('zero');
+      }
+      document.getElementById('ex9-plus').addEventListener('click', () => { count++; updateEx9(); });
+      document.getElementById('ex9-minus').addEventListener('click', () => { count--; updateEx9(); });
+      document.getElementById('ex9-reset').addEventListener('click', () => { count = 0; updateEx9(); });
+
+      // === EXERCICE 10 ===
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          document.querySelector(`.tab-content[data-tab="${btn.dataset.tab}"]`).classList.add('active');
+        });
+      });
+
+    });
+  </script>
+</body>
+</html>
